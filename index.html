@@ -329,9 +329,9 @@ async function pasteClipboard() {
         alert("Clipboard access denied.");
     }
 }
-
+    
 // =========================
-// DATE
+// AUTO DATE - PHILIPPINE TIME
 // =========================
 
 function updateDate() {
@@ -339,6 +339,7 @@ function updateDate() {
     const today = new Date();
 
     const fullOptions = {
+        timeZone: "Asia/Manila",
         weekday: "long",
         year: "numeric",
         month: "short",
@@ -346,23 +347,40 @@ function updateDate() {
     };
 
     const albumOptions = {
+        timeZone: "Asia/Manila",
         year: "numeric",
         month: "short",
         day: "numeric"
     };
 
+    // Today's date
     document.querySelectorAll(".date").forEach(el => {
-        el.textContent = today.toLocaleDateString("en-US", fullOptions);
+        el.textContent = today.toLocaleDateString(
+            "en-US", fullOptions
+        );
     });
 
+    // Album dates
     document.querySelectorAll(".album-date").forEach(el => {
-        el.textContent = today.toLocaleDateString("en-US", albumOptions);
+        el.textContent = today.toLocaleDateString(
+            "en-US", albumOptions
+        );
     });
 
+    // All photos dates
     document.querySelectorAll(".allphotos-date").forEach(el => {
-        el.textContent = today.toLocaleDateString("en-US", albumOptions);
+        el.textContent = today.toLocaleDateString(
+            "en-US", albumOptions
+        );
     });
 }
+
+// Refresh date automatically
+updateDate();
+
+// Check every minute
+setInterval(updateDate, 60000);
+
 
 // =========================
 // FLICKERS LINK
@@ -526,6 +544,7 @@ const photographers = [
 "@LON",
 "@mastersinofficial",
 "@MotoEsong",
+"@Page Ten Photography",
 "@Pedal Core",
 "@Pitik Parker",
 "@Ponkan Shot",
@@ -659,7 +678,6 @@ window.onload = function () {
 
     createBatchButtons();
     loadSpecialThanks();
-    updateDate();
     loadPhotographers();
     createPhotographerButtons();
     renderPhotographers();
